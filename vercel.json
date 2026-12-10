@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/download/MethodosBasic.exe",
+      "destination": "https://github.com/paulshon/Methodos-Lab-/releases/download/basic-r29-authv2/MethodosBasic.exe",
+      "permanent": false
+    },
+    {
+      "source": "/download/MethodosBasicSetup.exe",
+      "destination": "https://github.com/paulshon/Methodos-Lab-/releases/download/basic-r29-authv2/MethodosBasicSetup.exe",
+      "permanent": false
+    }
+  ]
+}
