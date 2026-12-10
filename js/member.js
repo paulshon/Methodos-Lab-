@@ -24,10 +24,10 @@
 
   const ROOT = new URL("../", document.currentScript ? document.currentScript.src : location.href).href;
   const MEMBER_URL = (mode) => `${ROOT}pages/member/index.html?mode=${mode}`;
-  const RELEASE = "https://github.com/paulshon/Methodos-Lab-/releases/download/v22.20.1-authv1/";
+  const RELEASE = "https://github.com/paulshon/Methodos-Lab-/releases/download/basic-r29-authv2/";
   const FILES = {
-    setup: "MethodosBasic-LT-4-all-v4-R20-Learn-AuthV1-Setup.exe",
-    portable: "MethodosBasic-LT-4-all-v4-R20-Learn-AuthV1.exe",
+    setup: "MethodosBasicSetup.exe",
+    portable: "MethodosBasic.exe",
   };
 
   const T = {
