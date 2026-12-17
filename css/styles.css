@@ -1657,3 +1657,15 @@ table.compare {
 .book-card h3{margin:0 0 .2rem;font-size:1.02rem}
 .book-card p{margin:0;font-size:.92rem;color:var(--ink-soft)}
 @media (max-width:860px){.stat-kpis{grid-template-columns:repeat(2,1fr)}.stat-steps{grid-template-columns:1fr 1fr}}
+
+/* ── 학술연구총서 시리즈 (blog) ── */
+.series{max-width:960px}
+.series-eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.28em;color:var(--teal);margin:0 0 .4rem}
+.series-title{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 1.4rem;padding-bottom:1.1rem;border-bottom:3px solid var(--teal);color:var(--ink)}
+.series-item{display:flex;gap:1.4rem;align-items:flex-start;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.series-cover{flex:0 0 112px;width:112px;height:auto;border-radius:6px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(12,79,74,.15)}
+.series-text h3{margin:0 0 .35rem;font-size:1.2rem;color:var(--teal-deep)}
+.series-sub{font-weight:700;color:var(--ink);margin:0 0 .5rem}
+.series-text p{margin:0;color:var(--ink-soft);line-height:1.7}
+.series-text .series-sub{margin:0 0 .5rem}
+@media (max-width:560px){.series-item{gap:1rem}.series-cover{flex-basis:84px;width:84px}}
