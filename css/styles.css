@@ -1669,3 +1669,71 @@ table.compare {
 .series-text p{margin:0;color:var(--ink-soft);line-height:1.7}
 .series-text .series-sub{margin:0 0 .5rem}
 @media (max-width:560px){.series-item{gap:1rem}.series-cover{flex-basis:84px;width:84px}}
+
+/* ═════ 모바일 다듬기 (Android · iOS) ═════ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
+a, button { -webkit-tap-highlight-color: rgba(23, 129, 117, 0.15); touch-action: manipulation; }
+.brand span { white-space: nowrap; }
+
+@media (max-width: 960px) {
+  :root { --nav-h: 60px; }
+  .site-header { background: rgba(245, 248, 250, 0.88); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); padding-top: env(safe-area-inset-top); height: calc(var(--nav-h) + env(safe-area-inset-top)); }
+  .nav-inner { height: var(--nav-h); gap: .5rem; }
+  .brand { font-size: 1rem; gap: .5rem; }
+  .brand img { width: 30px; height: 30px; }
+  .nav-toggle { width: 44px; height: 44px; border-radius: 14px; background: #fff; }
+  .lang-switch { margin-right: .2rem; }
+  .lang-switch__btn { min-width: 2.15rem; height: 2rem; font-size: .76rem; }
+  .mobile-panel.is-open { inset: calc(var(--nav-h) + env(safe-area-inset-top)) 0 0 0; padding: .6rem 1.1rem calc(2rem + env(safe-area-inset-bottom)); background: var(--paper); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mobile-group > button, .mobile-group > a.top { min-height: 48px; font-size: 1.05rem; }
+  .mobile-links a { min-height: 44px; display: flex; align-items: center; font-size: .98rem; border-radius: 12px; }
+  .mobile-links a:active { background: rgba(23, 129, 117, .1); }
+  .mobile-cta .btn { min-height: 50px; justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; line-height: 1.7; }
+  html:not([data-locale="en"]):not([data-locale="zh"]) body { word-break: keep-all; overflow-wrap: break-word; }
+  html[data-locale="zh"] body { word-break: normal; overflow-wrap: anywhere; line-break: strict; }
+  .series-text { min-width: 0; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+  .container { width: calc(100% - 2rem); }
+  .hero { min-height: auto; min-height: min(calc(100svh - var(--nav-h)), 40rem); }
+  .hero-inner { padding: 2.6rem 0 2.8rem; }
+  .hero h1 { font-size: 1.15rem; line-height: 1.6; }
+  .hero p.lead { font-size: .98rem; margin-bottom: 1.4rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: .6rem; }
+  .hero-actions .btn, .tutorial-actions .btn, .page-hero .btn { width: 100%; justify-content: center; min-height: 50px; }
+  .btn { min-height: 46px; }
+  .page-hero { padding: 1.6rem 0 1.4rem; }
+  .page-hero h1 { font-size: clamp(1.55rem, 7vw, 2rem); }
+  .breadcrumb { font-size: .8rem; flex-wrap: wrap; row-gap: .1rem; }
+  .section-head h2 { font-size: 1.45rem; }
+  .section-head p, .info-card p, .content-block p { color: #3f5562; }
+  .info-card, .stat-card, .product-row { border-radius: 16px; }
+  .info-card:active, .product-row:active { transform: scale(.992); }
+  .content-block, section.section { padding-block: 2.4rem; }
+  /* 표: 가로 스크롤 + 글자 단위 줄바꿈 방지 */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare { min-width: 28rem; }
+  .compare th, .compare td { word-break: keep-all; padding: .75rem .8rem; font-size: .88rem; }
+  /* 시리즈(블로그) */
+  .series-title { font-size: 1.35rem; }
+  .series-item { padding: 1.1rem 0; }
+  .series-text h3 { font-size: 1.08rem; }
+  .series-text p { font-size: .9rem; line-height: 1.65; }
+  /* 푸터 */
+  .site-footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  .footer-grid { gap: 1.6rem; }
+  .footer-col a { display: block; padding: .35rem 0; }
+  input, select, textarea { font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+  .brand span { font-size: .95rem; }
+  .lang-switch__btn { min-width: 1.95rem; padding: 0 .3rem; }
+  .stat-kpis { grid-template-columns: 1fr 1fr; gap: .6rem; }
+}
+
+@media (hover: none) { .info-card:hover, .product-row:hover, .btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
