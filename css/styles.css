@@ -1,3 +1,10 @@
+/* ── 4 font families: NanumSquareNeo (KO) · Roboto (EN) · Noto Sans SC/TC (ZH) · Noto Sans JP (JA) ── */
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Bold.ttf") format("truetype");font-weight:700 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("../assets/fonts/NotoSansSC-subset.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans TC";src:url("../assets/fonts/NotoSansTC-subset.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url("../assets/fonts/NotoSansJP-subset.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face {
   font-family: "NanumSquareNeo";
   src: url("../assets/fonts/NanumSquareNeo-Light.ttf") format("truetype");
@@ -49,7 +56,12 @@
   --nav-h: 72px;
   --max: 1120px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "NanumSquareNeo", "Roboto", sans-serif;
 }
+html[data-locale="en"] { --font: "Roboto", "NanumSquareNeo", sans-serif; }
+html[data-locale="zh"] { --font: "Noto Sans SC", "Roboto", "NanumSquareNeo", sans-serif; }
+html[lang="zh-TW"], html[lang="zh-HK"] { --font: "Noto Sans TC", "Roboto", "NanumSquareNeo", sans-serif; }
+html[lang="ja"] { --font: "Noto Sans JP", "Roboto", "NanumSquareNeo", sans-serif; }
 
 *,
 *::before,
@@ -63,7 +75,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "NanumSquareNeo", "Apple SD Gothic Neo", sans-serif;
+  font-family: var(--font);
   color: var(--ink);
   background: var(--paper);
   line-height: 1.65;
@@ -944,7 +956,7 @@ a.info-card:hover {
 }
 
 .tutorial-meta code {
-  font-family: NanumSquareNeo, monospace;
+  font-family: var(--font);
   font-size: 0.78rem;
   word-break: break-all;
   background: var(--mist);
@@ -1619,3 +1631,29 @@ table.compare {
 .member-meta, .member-note, .member-empty { color: #5d7380; font-size: 0.88rem; margin-top: 0.5rem; }
 .member-empty { background: var(--paper); border-radius: 12px; padding: 0.9rem 1rem; }
 .member-dl { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+
+/* ── disabled download buttons ── */
+.btn.is-disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(.4)}
+.btn.is-disabled img{opacity:.7}
+.dl-note-soon{display:inline-flex;align-items:center;gap:.35rem;margin-top:.6rem;font-size:.82rem;color:var(--ink-soft)}
+.dl-note-soon img{width:16px;height:16px;opacity:.7}
+
+/* ── methodosSTAT product page ── */
+.stat-hero-logo{display:flex;align-items:center;gap:.9rem;margin-bottom:.6rem}
+.stat-hero-logo img{height:44px;width:auto}
+.stat-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.2rem 0 .4rem}
+.stat-kpi{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:0 8px 24px rgba(12,40,52,.05)}
+.stat-kpi strong{display:block;font-size:1.9rem;line-height:1.1;color:var(--teal-deep)}
+.stat-kpi span{display:block;margin-top:.35rem;font-size:.86rem;color:var(--ink-soft)}
+.stat-steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin:1rem 0}
+.stat-steps div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.9rem .8rem;font-size:.9rem;position:relative}
+.stat-steps div::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;color:var(--teal);margin-bottom:.25rem}
+.stat-table{width:100%;border-collapse:collapse;margin:.6rem 0 1.2rem;font-size:.92rem}
+.stat-table th,.stat-table td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.stat-table th{width:30%;color:var(--ink-soft);font-weight:700}
+.book-card{display:flex;gap:1rem;align-items:flex-start;background:linear-gradient(135deg,rgba(23,129,117,.08),rgba(31,95,139,.08));border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;margin:1.2rem 0}
+.book-card img{width:28px;height:28px;margin-top:.15rem}
+.book-card h3{margin:0 0 .2rem;font-size:1.02rem}
+.book-card p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+@media (max-width:860px){.stat-kpis{grid-template-columns:repeat(2,1fr)}.stat-steps{grid-template-columns:1fr 1fr}}
