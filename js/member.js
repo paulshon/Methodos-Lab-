@@ -97,7 +97,9 @@
     const box = document.querySelector(".mobile-panel .mobile-cta") || document.querySelector(".mobile-panel");
     if (box) box.prepend(mob);
   }
+  let lastState = { user: null, clerk: null, base: false };
   function renderButtons(user, clerk) {
+    lastState = { user, clerk, base: false };
     for (const box of [desk, mob]) {
       box.replaceChildren();
       if (user) {
@@ -211,10 +213,14 @@
   if (!PK) {
     // Clerk 가 없으면: 관리자 서버 주소만 있을 때는 그쪽 로그인·가입 화면으로 보낸다. 둘 다 없으면 버튼을 숨긴다.
     if (AUTH_BASE) {
-      for (const box of [desk, mob]) {
-        box.append(el("a", { class: "auth-link", href: `${AUTH_BASE}/login` }, tr("login")),
-          el("a", { class: "auth-link auth-link--solid", href: `${AUTH_BASE}/signup` }, tr("signup")));
-      }
+      const renderBase = () => {
+        for (const box of [desk, mob]) {
+          box.replaceChildren(el("a", { class: "auth-link", href: `${AUTH_BASE}/login` }, tr("login")),
+            el("a", { class: "auth-link auth-link--solid", href: `${AUTH_BASE}/signup` }, tr("signup")));
+        }
+      };
+      renderBase();
+      document.addEventListener("methodos:locale", renderBase);
     }
     renderMemberPage(null);
     return;
@@ -228,6 +234,5 @@
     })
     .catch(() => renderMemberPage(null));
   // 언어 전환 시 버튼 글자 갱신
-  document.querySelectorAll(".lang-switch__btn").forEach((b) =>
-    b.addEventListener("click", () => setTimeout(() => window.Clerk && renderButtons(window.Clerk.user, window.Clerk), 50)));
+  document.addEventListener("methodos:locale", () => renderButtons(lastState.user, lastState.clerk));
 })();

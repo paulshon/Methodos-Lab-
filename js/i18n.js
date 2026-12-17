@@ -42,6 +42,8 @@
     el.textContent = val;
   }
 
+  const origText = new WeakMap();
+
   function apply(locale) {
     if (!dict[locale]) locale = "ko";
     document.documentElement.lang = locale === "zh" ? "zh-CN" : locale;
@@ -77,49 +79,54 @@
       if (val != null) document.title = `${val} · Methodos Lab`;
     });
 
-    // Exact-text fallback: translate any remaining Korean leaves / icon-adjacent text
+    // Exact-text fallback: untagged Korean leaves are remembered (original text) so every
+    // locale, including switching back to ko, is derived from the original, never from a prior translation.
+    const rev = {};
     if (locale !== "ko") {
-      const rev = {};
       Object.keys(dict.ko || {}).forEach((k) => {
         const src = dict.ko[k];
         const dst = (dict[locale] || {})[k];
-        if (src && dst && src !== dst) rev[src] = dst;
-      });
-      const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "CODE", "PRE"]);
-      const walk = (node) => {
-        if (!node) return;
-        if (node.nodeType === Node.ELEMENT_NODE) {
-          if (skip.has(node.tagName)) return;
-          if (node.hasAttribute("data-i18n") || node.hasAttribute("data-i18n-html")) return;
-          // still walk children — data-i18n on parent would have returned; children may need text-node fix beside icons
-          for (const child of Array.from(node.childNodes)) walk(child);
-          return;
-        }
-        if (node.nodeType === Node.TEXT_NODE) {
-          const raw = node.textContent || "";
-          const trimmed = raw.trim();
-          if (!trimmed || !rev[trimmed]) return;
-          // Do not rewrite if parent already has data-i18n (handled above) or is an option/input
-          const parent = node.parentElement;
-          if (!parent || skip.has(parent.tagName)) return;
-          if (parent.hasAttribute("data-i18n") || parent.hasAttribute("data-i18n-html")) return;
-          const lead = /^\s*/.exec(raw)[0];
-          const trail = /\s*$/.exec(raw)[0];
-          node.textContent = lead + rev[trimmed] + trail;
-        }
-      };
-      walk(document.body);
-      document.querySelectorAll("img[alt]").forEach((img) => {
-        const alt = (img.getAttribute("alt") || "").trim();
-        if (rev[alt]) img.setAttribute("alt", rev[alt]);
-      });
-      document.querySelectorAll("[aria-label]").forEach((el) => {
-        if (el.hasAttribute("data-i18n-aria")) return;
-        const v = (el.getAttribute("aria-label") || "").trim();
-        if (rev[v]) el.setAttribute("aria-label", rev[v]);
+        if (src && dst && src !== dst && /[가-힣]/.test(src)) rev[src] = dst;
       });
     }
-
+    const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "CODE", "PRE"]);
+    const walk = (node) => {
+      if (!node) return;
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (skip.has(node.tagName)) return;
+        if (node.hasAttribute("data-i18n") || node.hasAttribute("data-i18n-html")) return;
+        for (const child of Array.from(node.childNodes)) walk(child);
+        return;
+      }
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parent = node.parentElement;
+        if (!parent || skip.has(parent.tagName)) return;
+        if (parent.hasAttribute("data-i18n") || parent.hasAttribute("data-i18n-html")) return;
+        if (!origText.has(node)) {
+          if (!node.textContent.trim()) return;
+          origText.set(node, node.textContent);
+        }
+        const raw = origText.get(node);
+        const trimmed = raw.trim();
+        const lead = /^\s*/.exec(raw)[0];
+        const trail = /\s*$/.exec(raw)[0];
+        const out = locale !== "ko" && rev[trimmed] ? lead + rev[trimmed] + trail : raw;
+        if (node.textContent !== out) node.textContent = out;
+      }
+    };
+    walk(document.body);
+    const attrFix = (el, attr, ds) => {
+      if (!el.dataset[ds]) el.dataset[ds] = el.getAttribute(attr) || "";
+      const orig = el.dataset[ds];
+      const o = locale !== "ko" && rev[orig.trim()] ? rev[orig.trim()] : orig;
+      if (el.getAttribute(attr) !== o) el.setAttribute(attr, o);
+    };
+    document.querySelectorAll("img[alt]:not([data-i18n-alt])").forEach((img) => {
+      if (img.dataset.origAlt || /[가-힣]/.test(img.getAttribute("alt") || "")) attrFix(img, "alt", "origAlt");
+    });
+    document.querySelectorAll("[aria-label]:not([data-i18n-aria])").forEach((el) => {
+      if (el.dataset.origAria || /[가-힣]/.test(el.getAttribute("aria-label") || "")) attrFix(el, "aria-label", "origAria");
+    });
     document.querySelectorAll(".lang-switch__btn").forEach((btn) => {
       const on = btn.dataset.locale === locale;
       btn.classList.toggle("is-on", on);
